@@ -1,0 +1,51 @@
+@if (pokemon()) {
+  <div class="custom-modal-overlay" (click)="close()">
+    <div class="pokemon-detail-card shadow-lg" (click)="$event.stopPropagation()">
+      
+      <button class="btn-close-custom" (click)="close()" aria-label="Cerrar">
+        ×
+      </button>
+
+      <div class="poke-image-container">
+        <div class="image-glow"></div>
+        <img [src]="pokemon()?.sprites?.other['official-artwork']?.front_default" 
+             [alt]="pokemon()?.name" 
+             class="poke-image">
+      </div>
+
+      <div class="poke-content">
+        <h2 class="poke-name">{{ pokemon()?.name | titlecase }}</h2>
+        
+        <div class="info-group">
+          <p class="section-label">HABILIDADES</p>
+          <div class="chip-group">
+            @for (item of pokemon()?.abilities; track item.ability.name) {
+              <span class="badge-ability">
+                {{ item.ability.name }}
+              </span>
+            }
+          </div>
+        </div>
+
+        <div class="summary-box">
+          <div class="row g-0">
+            <div class="col-6 detail-item border-end">
+              <small>ALTURA</small>
+              <p>{{ pokemon()?.height / 10 }} m</p>
+            </div>
+            <div class="col-6 detail-item">
+              <small>PESO</small>
+              <p>{{ pokemon()?.weight / 10 }} kg</p>
+            </div>
+          </div>
+          
+          <div class="type-footer">
+            <span>TIPO PRINCIPAL</span>
+            <span class="type-badge">{{ pokemon()?.types[0].type.name }}</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+}
